@@ -2,6 +2,7 @@
   imports = [
     ./cosmic-de
     ./git.nix
+    ./matugen
     ./niri-compositor.nix
     ./style.nix
     ./shells
