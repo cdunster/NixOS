@@ -13,6 +13,7 @@ in
       zellij.colors.enable = false;
       starship.colors.enable = false;
       lazygit.colors.enable = false;
+      vscode.colors.enable = false;
     };
   };
 }

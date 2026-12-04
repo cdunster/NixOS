@@ -7,6 +7,7 @@
     ./style.nix
     ./shells
     ./terminals
+    ./vscode.nix
   ];
 
   config =
