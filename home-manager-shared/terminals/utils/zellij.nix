@@ -198,6 +198,12 @@
                 }
                 {
                   bind = {
+                    _args = [ "Alt d" ];
+                    ToggleTheme = { };
+                  };
+                }
+                {
+                  bind = {
                     _args = [ "Alt v" ];
                     NewPane = "Down";
                   };
