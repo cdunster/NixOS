@@ -25,6 +25,7 @@ in
         "window.newWindowProfile" = "Default";
 
         "editor.formatOnSave" = true;
+        "editor.minimap.enabled" = false;
 
         # The menu mnemonics `Alt+<key>` take priority before custom keybinds like `Alt+h` for pane focus
         "window.enableMenuBarMnemonics" = false;
