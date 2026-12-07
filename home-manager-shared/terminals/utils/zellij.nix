@@ -21,8 +21,6 @@
       };
     };
     settings = {
-      theme = "matugen";
-
       keybinds = {
         _props.clear-defaults = true;
         _children = [

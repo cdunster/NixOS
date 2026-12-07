@@ -1,7 +1,6 @@
-{ lib, osConfig, config, ... }:
+{ lib, config, ... }:
 let
   isZellijEnabled = config.programs.zellij.enable;
-  isDuxShellEnabled = osConfig.programs.dux-shell.enable;
 in
 {
   programs.kitty = {
@@ -24,12 +23,6 @@ in
     };
     extraConfig = lib.mkAfter ''
       ${lib.optionalString isZellijEnabled "startup_session launch.conf"}
-
-      ${lib.optionalString isDuxShellEnabled ''
-        # Dux generates these files with Matugen
-        include dank-theme.conf
-        include dank-tabs.conf
-      ''}
     '';
   };
 

@@ -2,9 +2,8 @@
   imports = [
     ./cosmic-de
     ./git.nix
-    ./matugen
     ./niri-compositor.nix
-    ./style.nix
+    ./theme
     ./shells
     ./terminals
     ./vscode.nix

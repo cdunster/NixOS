@@ -1,8 +1,6 @@
-{ inputs, pkgs, lib, osConfig, ... }:
+{ inputs, pkgs, ... }:
 let
-  isDuxShellEnabled = osConfig.programs.dux-shell.enable;
   marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
-  dmsTheme = marketplace.danklinux.dms-theme;
 in
 {
   # The popular text editor from Microslop
@@ -20,8 +18,6 @@ in
       enableExtensionUpdateCheck = false;
 
       userSettings = {
-        "workbench.colorTheme" = lib.mkIf isDuxShellEnabled (lib.mkForce "Dynamic Base16 DankShell");
-
         "window.newWindowProfile" = "Default";
 
         "editor.formatOnSave" = true;
@@ -166,20 +162,4 @@ in
       ];
     };
   };
-
-  # The Dux Shell theme for VSCode. Dux Shell writes the generated colours into the extension
-  # folder and only finds it with a version suffix, so it needs a writable copy, not a store link.
-  home.activation.dmsVscodeTheme = lib.mkIf isDuxShellEnabled (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    extensionsDir="$HOME/.vscode/extensions"
-    target="$extensionsDir/danklinux.dms-theme-${dmsTheme.version}"
-
-    for old in "$extensionsDir"/danklinux.dms-theme-*; do
-      [ -e "$old" ] && [ "$old" != "$target" ] && run rm -rf "$old"
-    done
-
-    if [ ! -d "$target" ]; then
-      run mkdir -p "$extensionsDir"
-      run cp -r --no-preserve=mode ${dmsTheme}/share/vscode/extensions/danklinux.dms-theme "$target"
-    fi
-  '');
 }

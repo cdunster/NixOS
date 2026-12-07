@@ -22,12 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Apply base16 themes, fonts, and other styling everywhere
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Plugin registry for the Dux Shell (f.k.a DankMaterialShell)
     dux-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";

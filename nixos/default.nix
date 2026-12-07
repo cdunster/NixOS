@@ -8,7 +8,7 @@
     ./networking.nix
     ./programs.nix
     ./services.nix
-    ./style.nix
+    ./fonts.nix
     ./tailscale.nix
     ./time-and-locale.nix
     ./udev
