@@ -37,7 +37,6 @@ in
         "claudeCode.preferredLocation" = "sidebar";
         "claudeCode.openSessionsInActiveGroup" = true;
 
-        "vim.leader" = " ";
         "vim.useSystemClipboard" = true;
         "vim.easymotion" = true;
         "vim.camelCaseMotion.enable" = true;
@@ -46,6 +45,60 @@ in
         "vim.replaceWithRegister" = true;
         "vim.smartRelativeLine" = true;
         "vim.sneak" = true;
+
+        "vim.normalModeKeyBindings" = [
+          { before = [ "w" ]; after = [ "<leader>" "w" ]; }
+          { before = [ "b" ]; after = [ "<leader>" "b" ]; }
+          { before = [ "e" ]; after = [ "<leader>" "e" ]; }
+        ];
+        "vim.normalModeKeyBindingsNonRecursive" = [
+          { before = [ "<space>" "f" ]; commands = [ "workbench.action.quickOpen" ]; }
+          { before = [ "<space>" "/" ]; commands = [ "workbench.action.findInFiles" ]; }
+          { before = [ "<space>" "b" ]; commands = [ "workbench.action.showAllEditors" ]; }
+          { before = [ "<space>" "z" ]; commands = [ "workbench.action.toggleZenMode" ]; }
+
+          { before = [ "g" "y" ]; commands = [ "editor.action.goToTypeDefinition" ]; }
+          { before = [ "g" "i" ]; commands = [ "editor.action.goToImplementation" ]; }
+          { before = [ "g" "r" ]; commands = [ "editor.action.goToReferences" ]; }
+          { before = [ "]" "d" ]; commands = [ "editor.action.marker.next" ]; }
+          { before = [ "[" "d" ]; commands = [ "editor.action.marker.prev" ]; }
+          { before = [ "]" "g" ]; commands = [ "workbench.action.editor.nextChange" ]; }
+          { before = [ "[" "g" ]; commands = [ "workbench.action.editor.previousChange" ]; }
+
+          { before = [ "<space>" "c" "r" ]; commands = [ "editor.action.rename" ]; }
+          { before = [ "<space>" "c" "a" ]; commands = [ "editor.action.quickFix" ]; }
+          { before = [ "<space>" "c" "o" ]; commands = [ "workbench.action.gotoSymbol" ]; }
+          { before = [ "<space>" "c" "s" ]; commands = [ "workbench.action.gotoSymbol" ]; }
+          { before = [ "<space>" "c" "d" ]; commands = [ "workbench.actions.view.problems" ]; }
+          { before = [ "<space>" "c" "w" "d" ]; commands = [ "workbench.actions.view.problems" ]; }
+          { before = [ "<space>" "c" "w" "s" ]; commands = [ "workbench.action.showAllSymbols" ]; }
+
+          { before = [ "<space>" "g" "g" ]; commands = [ "workbench.view.scm" ]; }
+          { before = [ "<space>" "g" "P" ]; commands = [ "git.push" ]; }
+          { before = [ "<space>" "g" "b" ]; commands = [ "gitlens.toggleFileBlame" ]; }
+          { before = [ "<space>" "g" "s" ]; commands = [ "git.stageSelectedRanges" ]; }
+          { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
+
+          { before = [ "<space>" "o" "r" ]; commands = [ "workbench.action.tasks.runTask" ]; }
+        ];
+        "vim.visualModeKeyBindingsNonRecursive" = [
+          # Keep the selection after changing the indent
+          { before = [ "<" ]; after = [ "<" "g" "v" ]; }
+          { before = [ ">" ]; after = [ ">" "g" "v" ]; }
+
+          { before = [ "<space>" "g" "s" ]; commands = [ "git.stageSelectedRanges" ]; }
+          { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
+        ];
+        "vim.visualModeKeyBindings" = [
+          { before = [ "w" ]; after = [ "<leader>" "w" ]; }
+          { before = [ "b" ]; after = [ "<leader>" "b" ]; }
+          { before = [ "e" ]; after = [ "<leader>" "e" ]; }
+        ];
+        "vim.operatorPendingModeKeyBindings" = [
+          { before = [ "w" ]; after = [ "<leader>" "w" ]; }
+          { before = [ "b" ]; after = [ "<leader>" "b" ]; }
+          { before = [ "e" ]; after = [ "<leader>" "e" ]; }
+        ];
       };
 
       keybindings = [
@@ -66,6 +119,11 @@ in
         { key = "alt+l"; command = "workbench.action.focusFirstEditorGroup"; when = "sideBarVisible && !editorTextFocus && !terminalFocus && !sideBarFocus && !panelFocus"; }
         { key = "alt+left"; command = "workbench.action.focusFirstEditorGroup"; when = "auxiliaryBarVisible && !editorTextFocus && !terminalFocus && !sideBarFocus && !panelFocus"; }
         { key = "alt+right"; command = "workbench.action.focusFirstEditorGroup"; when = "sideBarVisible && !editorTextFocus && !terminalFocus && !sideBarFocus && !panelFocus"; }
+
+        # Toggle the sidebars and the panel
+        { key = "alt+shift+h"; command = "workbench.action.toggleSidebarVisibility"; }
+        { key = "alt+shift+j"; command = "workbench.action.togglePanel"; }
+        { key = "alt+shift+l"; command = "workbench.action.toggleAuxiliaryBar"; }
       ];
 
       extensions = with pkgs.vscode-extensions; [
