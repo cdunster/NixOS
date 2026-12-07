@@ -109,6 +109,7 @@
         mission-center # A Windows-themed process monitoring GUI
         aseprite # Pixel art drawing software
         loupe # GNOME image viewer
+        realvnc-vnc-viewer # VNC remote desktop client by RealVNC
       ]
       ++ lib.lists.optionals isDconfEnabled [
         dconf-editor # GUI for editing dconf entries
