@@ -151,6 +151,9 @@ in
         # Markdown style checks
         davidanson.vscode-markdownlint
 
+        # Manage GitHub action workflows and runs directly in VSCode
+        github.vscode-github-actions
+
         # Manage git worktrees inside VSCode directly
         marketplace.gitworktrees.git-worktrees
 
