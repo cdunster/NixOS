@@ -77,10 +77,15 @@ in
 
           { before = [ "<space>" "g" "g" ]; commands = [ "workbench.view.scm" ]; }
           { before = [ "<space>" "g" "P" ]; commands = [ "git.push" ]; }
+          { before = [ "<space>" "g" "S" ]; commands = [ "git.stage" ]; }
+          { before = [ "<space>" "g" "R" ]; commands = [ "git.clean" ]; }
+          { before = [ "<space>" "g" "d" ]; commands = [ "git.openChange" ]; }
           { before = [ "<space>" "g" "s" ]; commands = [ "git.stageSelectedRanges" ]; }
+          { before = [ "<space>" "g" "u" ]; commands = [ "git.unstageSelectedRanges" ]; }
           { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
 
           { before = [ "<space>" "o" "r" ]; commands = [ "workbench.action.tasks.runTask" ]; }
+          { before = [ "<space>" "o" "o" ]; commands = [ "workbench.action.tasks.showTasks" ]; }
         ];
         "vim.visualModeKeyBindingsNonRecursive" = [
           # Keep the selection after changing the indent
