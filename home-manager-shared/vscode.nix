@@ -84,6 +84,7 @@ in
           { before = [ "<space>" "g" "s" ]; commands = [ "git.stageSelectedRanges" ]; }
           { before = [ "<space>" "g" "u" ]; commands = [ "git.unstageSelectedRanges" ]; }
           { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
+          { before = [ "<space>" "g" "p" ]; commands = [ "editor.action.dirtydiff.next" ]; }
 
           { before = [ "<space>" "t" "r" ]; commands = [ "workbench.action.tasks.runTask" ]; }
           { before = [ "<space>" "t" "t" ]; commands = [ "workbench.action.tasks.showTasks" ]; }
