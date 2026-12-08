@@ -45,7 +45,6 @@ in
         "vim.joinspaces" = false;
         "vim.replaceWithRegister" = true;
         "vim.smartRelativeLine" = true;
-        "vim.sneak" = true;
 
         "vim.normalModeKeyBindings" = [
           { before = [ "w" ]; after = [ "<leader>" "w" ]; }
