@@ -19,6 +19,7 @@ in
 
       userSettings = {
         "window.newWindowProfile" = "Default";
+        "workbench.startupEditor" = "none";
 
         "editor.formatOnSave" = true;
         "editor.minimap.enabled" = false;
