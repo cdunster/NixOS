@@ -84,8 +84,8 @@ in
           { before = [ "<space>" "g" "u" ]; commands = [ "git.unstageSelectedRanges" ]; }
           { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
 
-          { before = [ "<space>" "o" "r" ]; commands = [ "workbench.action.tasks.runTask" ]; }
-          { before = [ "<space>" "o" "o" ]; commands = [ "workbench.action.tasks.showTasks" ]; }
+          { before = [ "<space>" "t" "r" ]; commands = [ "workbench.action.tasks.runTask" ]; }
+          { before = [ "<space>" "t" "t" ]; commands = [ "workbench.action.tasks.showTasks" ]; }
         ];
         "vim.visualModeKeyBindingsNonRecursive" = [
           # Keep the selection after changing the indent
