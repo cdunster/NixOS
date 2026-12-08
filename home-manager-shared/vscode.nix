@@ -38,6 +38,8 @@ in
         "claudeCode.preferredLocation" = "sidebar";
         "claudeCode.openSessionsInActiveGroup" = true;
 
+        "git.autofetch" = true;
+
         "vim.useSystemClipboard" = true;
         "vim.easymotion" = true;
         "vim.camelCaseMotion.enable" = true;
