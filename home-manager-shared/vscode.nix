@@ -78,7 +78,6 @@ in
 
           { before = [ "<space>" "g" "g" ]; commands = [ "workbench.view.scm" ]; }
           { before = [ "<space>" "g" "P" ]; commands = [ "git.push" ]; }
-          { before = [ "<space>" "g" "b" ]; commands = [ "gitlens.toggleFileBlame" ]; }
           { before = [ "<space>" "g" "s" ]; commands = [ "git.stageSelectedRanges" ]; }
           { before = [ "<space>" "g" "r" ]; commands = [ "git.revertSelectedRanges" ]; }
 
@@ -146,9 +145,6 @@ in
 
         # Spell checker for source code
         tekumara.typos-vscode
-
-        # Git history and blame inside the editor
-        eamodio.gitlens
 
         # Markdown style checks
         davidanson.vscode-markdownlint
