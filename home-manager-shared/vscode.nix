@@ -59,6 +59,9 @@ in
           { before = [ "g" "y" ]; commands = [ "editor.action.goToTypeDefinition" ]; }
           { before = [ "g" "i" ]; commands = [ "editor.action.goToImplementation" ]; }
           { before = [ "g" "r" ]; commands = [ "editor.action.goToReferences" ]; }
+
+          { before = [ "K" ]; commands = [ "editor.action.showHover" ]; }
+
           { before = [ "]" "d" ]; commands = [ "editor.action.marker.next" ]; }
           { before = [ "[" "d" ]; commands = [ "editor.action.marker.prev" ]; }
           { before = [ "]" "g" ]; commands = [ "workbench.action.editor.nextChange" ]; }
