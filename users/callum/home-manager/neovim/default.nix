@@ -4,25 +4,6 @@
     defaultEditor = lib.mkDefault config.programs.neovim.enable;
     withRuby = false;
     withPython3 = false;
-    extraPackages = with pkgs;[
-      # LSPs
-      clang-tools # C/C++
-      pyright # Python
-      lua-language-server # Lua
-      vscode-langservers-extracted # HTML/CSS/JSON/ESLint
-      typescript-language-server # TypeScript and JavaScript
-      biome # TypeScript formatting and linting
-      svelte-language-server # Svelte (JS framework)
-      tailwindcss-language-server # Tailwind CSS framework
-      rust-analyzer # Rust
-      nixd # Nix
-      gopls # GoLang
-      tinymist # Typst
-
-      # DAPs Debuggers
-      lldb # The debugger for the LLVM Project (lldb-dap)
-      llvm # Compiler tools for the LLVM Project (llvm-symbolizer)
-    ];
     initLua = ''
       require('config.custom_bindings')
       require('config.settings')
@@ -79,8 +60,6 @@
           type = "lua";
           config = "require('plugins.lsp').config()";
         }
-        rustaceanvim # Advanced LSP features for Rust.
-        flutter-tools-nvim # Advanced LSP features for Flutter
 
         # Display LSP progress in bottom right.
         {

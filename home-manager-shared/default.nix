@@ -75,7 +75,6 @@
       # Extra packages, not handled by home-manager
       home.packages = with pkgs; [
         # Utilities
-        clang # Modern C/C++ compiler
         wl-clipboard # CLI clipboard manager for Wayland
         xdg-utils # Commands for launching user default programs
         fd # Find files and directories
@@ -92,15 +91,11 @@
         gcr_4 # Provides a prompter for GNOME keyrings
         gh # GitHub CLI tool
 
-        # Nix tools
-        nixpkgs-fmt # Format Nix files the nixpkgs' way
-
         # Applications
         vlc # VLC media player
         spotify # Proprietary music streaming
         gimp # Edit photos for freeeeeee
         anki-bin # Free spaced repetition learning tool
-        godot_4 # Create games for freeeeeee
         obs-studio # Video/Screen recording and streaming app
         ledger-live-desktop # Desktop app to control and update Ledger Nano X HW wallet
         inkscape # Vector graphics for freeeeeee
