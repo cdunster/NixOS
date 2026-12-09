@@ -1,6 +1,5 @@
 { pkgs, ... }: {
   programs.helix = {
-    enable = true;
     extraPackages = with pkgs;[
       # LSPs
       clang-tools # C/C++
