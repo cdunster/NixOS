@@ -7,9 +7,9 @@
         sveltejs-ai-tools = (pkgs.fetchFromGitHub {
           owner = "sveltejs";
           repo = "ai-tools";
-          rev = "main";
+          rev = "5c3ad9bac30f332e3e539d0a36a2c7822c44def2";
           sparseCheckout = [ "plugins/claude/svelte" ];
-          hash = "sha256-wp2WEUba7clLN1DxLtWwMszLMAlcqD1TXYjBtOm26J8=";
+          hash = "sha256-trTg14wNl9piByXxZ5gI5oSJzJZwAbKq+Ag0jOUjsWo=";
         });
       };
       mcpServers = {
