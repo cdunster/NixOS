@@ -1,11 +1,11 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 let
   marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
 in
 {
   # The popular text editor from Microslop
   programs.vscode = {
-    enable = true;
+    enable = lib.mkDefault true;
 
     # VSCode only detects the keyring if it's GNOME, so set it manually
     package = pkgs.vscode.override {
