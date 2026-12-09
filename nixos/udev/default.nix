@@ -1,14 +1,14 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   # Enable udev and add custom rules.
   services.udev = {
-    enable = true;
+    enable = lib.mkDefault true;
     packages =
       let
         createRule = file:
           pkgs.writeTextFile {
-            name = builtins.baseNameOf file;
+            name = baseNameOf file;
             text = builtins.readFile file;
-            destination = "/etc/udev/rules.d/" + builtins.baseNameOf file;
+            destination = "/etc/udev/rules.d/" + baseNameOf file;
           };
       in
       [
