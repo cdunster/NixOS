@@ -138,17 +138,6 @@ in
         # Vim emulation in VSCode
         vscodevim.vim
 
-        # C and C++ language support, debugging and tooling
-        ms-vscode.cpptools
-        ms-vscode.cmake-tools
-        marketplace.ms-vscode.cpptools-themes
-
-        # Generate Doxygen comments
-        marketplace.cschlosser.doxdocgen
-
-        # Native debugger using LLDB
-        vadimcn.vscode-lldb
-
         # Spell checker for source code
         tekumara.typos-vscode
 

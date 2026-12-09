@@ -25,6 +25,18 @@
     bootloader = "lanzaboote";
     desktopEnvironments.niri.enable = true;
     docker.enable = true;
+    devTools = {
+      cpp.enable = true;
+      dart.enable = true;
+      go.enable = true;
+      godot.enable = true;
+      lua.enable = true;
+      nix.enable = true;
+      python.enable = true;
+      rust.enable = true;
+      typst.enable = true;
+      web.enable = true;
+    };
   };
 
   # This value determines the NixOS release from which the default

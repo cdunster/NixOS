@@ -69,11 +69,14 @@ M.config = function()
     }
 
     -- Use flutter-tools.nvim for Flutter/Dart.
-    require('flutter-tools').setup({
-        lsp = {
-            capabilities = capabilities,
-        }
-    })
+    local has_flutter_tools, flutter_tools = pcall(require, 'flutter-tools')
+    if has_flutter_tools then
+        flutter_tools.setup({
+            lsp = {
+                capabilities = capabilities,
+            }
+        })
+    end
 
     -- pyright LSP config for Python.
     vim.lsp.enable('pyright')

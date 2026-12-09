@@ -1,15 +1,5 @@
-{ pkgs, ... }: {
+{ ... }: {
   programs.helix = {
-    extraPackages = with pkgs;[
-      # LSPs
-      clang-tools # C/C++
-      pyright # Python
-      lua-language-server # Lua
-      vscode-langservers-extracted # HTML/CSS/JSON/ESLint
-      rust-analyzer # Rust
-      nixd # Nix
-      gopls #GoLang
-    ];
     settings = {
       editor = {
         line-number = "relative";
