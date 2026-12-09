@@ -11,10 +11,6 @@
     lib.mkIf cfg.enable {
       home-manager.sharedModules = [
         {
-          home.packages = with pkgs; [
-            clang # Modern C/C++ compiler
-          ];
-
           programs.helix.extraPackages = with pkgs; [
             clang-tools # C/C++ LSP
           ];
