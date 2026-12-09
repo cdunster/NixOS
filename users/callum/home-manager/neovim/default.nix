@@ -1,7 +1,7 @@
-{ pkgs, config, ... }: {
+{ pkgs, lib, config, ... }: {
   programs.neovim = {
-    enable = true;
-    defaultEditor = true;
+    enable = lib.mkDefault true;
+    defaultEditor = lib.mkDefault config.programs.neovim.enable;
     withRuby = false;
     withPython3 = false;
     extraPackages = with pkgs;[
