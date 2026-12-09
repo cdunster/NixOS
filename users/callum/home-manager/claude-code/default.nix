@@ -1,7 +1,7 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   config = {
     programs.claude-code = {
-      enable = true;
+      enable = lib.mkDefault true;
       context = ./claude-global.md;
       plugins = {
         sveltejs-ai-tools = (pkgs.fetchFromGitHub {
