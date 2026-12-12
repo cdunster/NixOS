@@ -22,6 +22,9 @@
       # Enable the keyring secrets manager.
       services.gnome-keyring.enable = true;
 
+      # Only write dconf settings when the system provides dconf
+      dconf.enable = lib.mkDefault isDconfEnabled;
+
       # The version of Home-manager used.
       home.stateVersion = "22.11";
 
