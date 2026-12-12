@@ -154,6 +154,9 @@ in
         # Claude Code inside VSCode
         anthropic.claude-code
 
+        # Automatically load direnv environments for the workspace
+        mkhl.direnv
+
         # Remote development over SSH
         ms-vscode-remote.remote-ssh
 
