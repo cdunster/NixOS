@@ -4,15 +4,15 @@
   ];
 
   options.hostOptions.bootloader = with lib; mkOption {
-    type = types.enum [ "grub" "systemd-boot" "lanzaboote" ];
-    description = "The type of bootloader to use";
+    type = types.nullOr (types.enum [ "grub" "systemd-boot" "lanzaboote" ]);
+    description = "The type of bootloader to use, if null then it can be managed elsewhere";
   };
 
   config =
     let
       cfg = config.hostOptions;
     in
-    {
+    lib.mkIf (cfg.bootloader != null) {
       # Use the GRUB bootloader.
       boot.loader.grub = lib.mkIf (cfg.bootloader == "grub") {
         enable = true;
