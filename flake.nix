@@ -4,6 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # WSL support for NixOS config
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+
     # Manage user settings and dotfiles within Nix
     home-manager = {
       url = "github:nix-community/home-manager";
