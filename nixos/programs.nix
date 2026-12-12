@@ -34,7 +34,7 @@
         gnupg.agent.enable = true;
 
         # GUI for managing the GNOME keyring secrets manager
-        seahorse.enable = true;
+        seahorse.enable = cfg.display.enabled;
 
         # Add support for running AppImages directly
         appimage = {
