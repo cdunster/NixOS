@@ -1,5 +1,5 @@
-{ ... }: {
-  config = {
+{ lib, config, ... }: {
+  config = lib.mkIf config.hostOptions.display.enabled {
     # Enable the RealtimeKit system service, which PipeWire uses to acquire realtime priority
     security.rtkit.enable = true;
 
