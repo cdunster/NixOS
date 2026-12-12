@@ -35,6 +35,10 @@
   # Add Neovim as a system package so we have a backup editor in WSL
   environment.systemPackages = [ pkgs.neovim-unwrapped ];
 
+  # The NixOS manual and Info pages are not needed in a terminal-only distro
+  documentation.nixos.enable = false;
+  documentation.info.enable = false;
+
   # WSL doesn't support udev rules
   services.udev.enable = false;
 
