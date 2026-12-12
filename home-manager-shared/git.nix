@@ -1,10 +1,10 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   programs.git = {
     enable = true;
     lfs.enable = true;
     signing = {
       format = "openpgp";
-      signer = "${pkgs.gnupg}/bin/gpg";
+      signer = lib.mkDefault "${pkgs.gnupg}/bin/gpg";
       key = null;
       signByDefault = true;
     };
