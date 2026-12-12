@@ -24,6 +24,9 @@
           useBabelfish = true;
         };
 
+        # Disable Nano text editor as we use Neovim
+        nano.enable = false;
+
         # Enable neovim and set as the system's default editor
         neovim = {
           enable = lib.mkDefault true;
