@@ -12,7 +12,7 @@
       environment.defaultPackages = [ ];
 
       # System packages, installed for all users and can have root privileges
-      environment.systemPackages = with pkgs; [
+      environment.systemPackages = with pkgs; lib.lists.optionals cfg.display.enabled [
         gparted # Disk partition management GUI
       ];
 
