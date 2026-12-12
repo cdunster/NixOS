@@ -39,6 +39,9 @@
   documentation.nixos.enable = false;
   documentation.info.enable = false;
 
+  # WSL has no hardware to scan
+  system.tools.nixos-generate-config.enable = false;
+
   # WSL doesn't support udev rules
   services.udev.enable = false;
 
