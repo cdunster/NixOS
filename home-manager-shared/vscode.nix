@@ -133,6 +133,15 @@ in
         { key = "alt+shift+h"; command = "workbench.action.toggleSidebarVisibility"; }
         { key = "alt+shift+j"; command = "workbench.action.togglePanel"; }
         { key = "alt+shift+l"; command = "workbench.action.toggleAuxiliaryBar"; }
+
+        # Vim-style movement through quick open, suggestion and parameter hint lists
+        { key = "ctrl+j"; command = "workbench.action.quickOpenSelectNext"; when = "inQuickOpen"; }
+        { key = "ctrl+k"; command = "workbench.action.quickOpenSelectPrevious"; when = "inQuickOpen"; }
+        { key = "ctrl+j"; command = "selectNextSuggestion"; when = "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"; }
+        { key = "ctrl+k"; command = "selectPrevSuggestion"; when = "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"; }
+        { key = "ctrl+l"; command = "acceptSelectedSuggestion"; when = "suggestWidgetMultipleSuggestions && suggestWidgetVisible && textInputFocus"; }
+        { key = "ctrl+j"; command = "showNextParameterHint"; when = "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible"; }
+        { key = "ctrl+k"; command = "showPrevParameterHint"; when = "editorFocus && parameterHintsMultipleSignatures && parameterHintsVisible"; }
       ];
 
       extensions = with pkgs.vscode-extensions; [
