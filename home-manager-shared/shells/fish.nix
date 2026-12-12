@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ lib, config, pkgs, ... }: {
   config = {
     programs.fish = {
       plugins = [
@@ -59,11 +59,27 @@
           '';
         };
       };
+      interactiveShellInit = lib.mkMerge [
+        # Start Zellij when fish opens in kitty or a Windows Terminal (WSL)
+        (lib.mkIf config.programs.zellij.enable (lib.mkBefore ''
+          if not set -q ZELLIJ; and not set -q SSH_TTY
+              and begin; test "$TERM" = xterm-kitty; or set -q WT_SESSION; end
+              exec zellij -l welcome
+          end
+        ''))
+        ''
+          # Let terminal-based pinentry (e.g. on WSL) prompt for the GPG passphrase
+          set -gx GPG_TTY (tty)
+        ''
+      ];
       shellInit = ''
         set -g fish_greeting ""
 
-        bind \cg _fzf_live_grep
         bind \cp _zoxide_zi
+      ''
+      # Live grep opens the selected match in Neovim
+      + lib.optionalString config.programs.neovim.enable ''
+        bind \cg _fzf_live_grep
       '';
     };
   };

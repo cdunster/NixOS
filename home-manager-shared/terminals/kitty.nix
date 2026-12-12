@@ -1,8 +1,4 @@
-{ lib, config, ... }:
-let
-  isZellijEnabled = config.programs.zellij.enable;
-in
-{
+{ ... }: {
   programs.kitty = {
     enable = true;
     settings = {
@@ -21,10 +17,5 @@ in
       "alt+0" = "send_key alt+0";
       "alt+shift+0" = "send_key alt+shift+0";
     };
-    extraConfig = lib.mkAfter ''
-      ${lib.optionalString isZellijEnabled "startup_session launch.conf"}
-    '';
   };
-
-  xdg.configFile."kitty/launch.conf".text = lib.mkIf isZellijEnabled ''launch sh -c "zellij -l welcome"'';
 }
