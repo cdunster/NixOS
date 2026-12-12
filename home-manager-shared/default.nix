@@ -11,6 +11,7 @@
 
   config =
     let
+      isGuiEnabled = osConfig.hostOptions.display.enabled;
       isDconfEnabled = osConfig.programs.dconf.enable;
       isDockerEnabled = osConfig.virtualisation.docker.enable;
       isBootloaderLanzaboote = osConfig.boot.lanzaboote.enable;
@@ -20,7 +21,7 @@
       programs.home-manager.enable = true;
 
       # Enable the keyring secrets manager.
-      services.gnome-keyring.enable = true;
+      services.gnome-keyring.enable = isGuiEnabled;
 
       # Only write dconf settings when the system provides dconf
       dconf.enable = lib.mkDefault isDconfEnabled;
@@ -29,10 +30,10 @@
       home.stateVersion = "22.11";
 
       # Enable the Brave browser
-      programs.brave.enable = true;
+      programs.brave.enable = isGuiEnabled;
 
       # Set Brave as the default browser
-      xdg.mimeApps = {
+      xdg.mimeApps = lib.mkIf isGuiEnabled {
         enable = true;
         defaultApplications = {
           "x-scheme-handler/http" = "brave-browser.desktop";
@@ -41,7 +42,7 @@
       };
 
       # Manage standard user directories (Desktop, Documents, Downloads, etc.)
-      xdg.userDirs = {
+      xdg.userDirs = lib.mkIf isGuiEnabled {
         enable = true;
         createDirectories = true;
         setSessionVariables = true;
@@ -78,11 +79,13 @@
       # Extra packages, not handled by home-manager
       home.packages = with pkgs; [
         # Utilities
-        wl-clipboard # CLI clipboard manager for Wayland
-        xdg-utils # Commands for launching user default programs
         fd # Find files and directories
         ripgrep # Search content of files
-        ranger # Explore directories and files in the terminal
+        # Explore directories and files in the terminal, image previews only with a display
+        (ranger.override {
+          imagePreviewSupport = isGuiEnabled;
+          sixelPreviewSupport = isGuiEnabled;
+        })
         grex # Get regex from results
         slides # Slideshow in the terminal using Markdown
         glow # Render Markdown in the CLI
@@ -90,9 +93,14 @@
         usbutils # lsusb and other utilities
         jq # Command-line JSON processor
         dua # Disk usage analyser CLI
+        gh # GitHub CLI tool
+      ]
+      ++ lib.lists.optionals isGuiEnabled [
+        # Desktop utilities
+        wl-clipboard # CLI clipboard manager for Wayland
+        xdg-utils # Commands for launching user default programs
         evince # PDF viewer part of the GNOME project
         gcr_4 # Provides a prompter for GNOME keyrings
-        gh # GitHub CLI tool
 
         # Applications
         vlc # VLC media player
