@@ -1,11 +1,11 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   cfg = config.hostOptions;
 in
 {
   services = {
     # Install firmware updates distributed through LVFS
-    fwupd.enable = true;
+    fwupd.enable = lib.mkDefault true;
 
     # Enable CUPS to print documents
     printing.enable = cfg.display.enabled;
