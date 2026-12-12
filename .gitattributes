@@ -1,0 +1,3 @@
+# Always use LF line endings, even in Windows checkouts, so Nix never embeds
+# carriage returns in generated config (e.g. when building from /mnt/c in WSL)
+* text=auto eol=lf
