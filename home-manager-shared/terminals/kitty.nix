@@ -1,6 +1,6 @@
-{ ... }: {
+{ osConfig, ... }: {
   programs.kitty = {
-    enable = true;
+    enable = osConfig.hostOptions.display.enabled;
     settings = {
       bold_font = "auto";
       italic_font = "auto";
