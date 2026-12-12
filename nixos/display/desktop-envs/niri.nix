@@ -1,13 +1,13 @@
 { inputs, lib, config, ... }: {
   imports = [ inputs.dux-plugin-registry.nixosModules.default ];
 
-  options.hostOptions.desktopEnvironments.niri = with lib; {
+  options.hostOptions.display.desktopEnvs.niri = with lib; {
     enable = mkEnableOption "Enable the niri compositor with the Dux desktop shell";
   };
 
   config =
     let
-      cfg = config.hostOptions.desktopEnvironments.niri;
+      cfg = config.hostOptions.display.desktopEnvs.niri;
     in
     lib.mkIf cfg.enable {
       # The infinite-scrolling Wayland compositor itself
