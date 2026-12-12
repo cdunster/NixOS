@@ -79,6 +79,7 @@ in
       "workbench.preferredDarkColorTheme" = "Catppuccin Frappé";
       "workbench.colorTheme" = "Catppuccin Frappé"; # Used until the colour scheme is detected
       "editor.fontFamily" = "'${fonts.monospace.name}', monospace";
+      "editor.codeLensFontFamily" = "'${fonts.monospace.name}', monospace";
       "editor.fontSize" = fonts.monospace.size;
       "terminal.integrated.fontFamily" = "'${fonts.monospace.name}'";
     };
