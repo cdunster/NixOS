@@ -23,7 +23,7 @@
 
   hostOptions = {
     bootloader = "lanzaboote";
-    desktopEnvironments.niri.enable = true;
+    display.desktopEnvs.niri.enable = true;
     docker.enable = true;
     devTools = {
       cpp.enable = true;

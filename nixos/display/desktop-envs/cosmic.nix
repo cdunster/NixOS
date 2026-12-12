@@ -1,11 +1,11 @@
 { lib, config, ... }: {
-  options.hostOptions.desktopEnvironments.cosmic = with lib; {
+  options.hostOptions.display.desktopEnvs.cosmic = with lib; {
     enable = mkEnableOption "Enable the COSMIC desktop environment";
   };
 
   config =
     let
-      cfg = config.hostOptions.desktopEnvironments.cosmic;
+      cfg = config.hostOptions.display.desktopEnvs.cosmic;
     in
     lib.mkIf cfg.enable {
       services.desktopManager.cosmic = {

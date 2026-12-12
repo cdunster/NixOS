@@ -2,8 +2,7 @@
   imports = [
     ./audio.nix
     ./bootloader.nix
-    ./desktop-envs
-    ./display-managers.nix
+    ./display
     ./docker.nix
     ./networking.nix
     ./programs.nix
