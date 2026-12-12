@@ -42,6 +42,11 @@
   # WSL has no hardware to scan
   system.tools.nixos-generate-config.enable = false;
 
+  # Sound themes, icon themes and MIME data are only for desktop apps
+  xdg.sounds.enable = false;
+  xdg.icons.enable = false;
+  xdg.mime.enable = false;
+
   # WSL doesn't support udev rules
   services.udev.enable = false;
 
@@ -57,22 +62,27 @@
   # Disable the Linux network manager as it's managed by Windows
   networking.networkmanager.enable = false;
 
-  home-manager.users.${config.wsl.defaultUser}.programs = {
-    # Claude Code runs from the Windows VSCode instead
-    claude-code.enable = false;
+  home-manager.users.${config.wsl.defaultUser} = {
+    # MIME data is only for desktop apps
+    xdg.mime.enable = false;
 
-    # The Windows VSCode installs its own server and extensions into the distro
-    vscode.enable = false;
+    programs = {
+      # Claude Code runs from the Windows VSCode instead
+      claude-code.enable = false;
 
-    # Only the plain system Neovim for quick edits, without the plugins and LSPs
-    neovim.enable = false;
+      # The Windows VSCode installs its own server and extensions into the distro
+      vscode.enable = false;
 
-    git = {
-      # Sign commits with the Gpg4win, shared with VSCode and GitHub Desktop on Windows.
-      signing.signer = "/mnt/c/Program Files/GnuPG/bin/gpg.exe";
+      # Only the plain system Neovim for quick edits, without the plugins and LSPs
+      neovim.enable = false;
 
-      # Use Windows SSH command to share authentication with Windows.
-      settings.core.sshCommand = "ssh.exe";
+      git = {
+        # Sign commits with the Gpg4win, shared with VSCode and GitHub Desktop on Windows.
+        signing.signer = "/mnt/c/Program Files/GnuPG/bin/gpg.exe";
+
+        # Use Windows SSH command to share authentication with Windows.
+        settings.core.sshCommand = "ssh.exe";
+      };
     };
   };
 
