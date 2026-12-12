@@ -12,6 +12,8 @@
         {
           home.packages = with pkgs; [
             nixpkgs-fmt # Format Nix files the nixpkgs way
+            nixfmt # The official new Nix formatter
+            nixd # Nix LSP on the PATH, for editors that don't take their own packages
           ];
 
           programs.helix.extraPackages = with pkgs; [
@@ -21,6 +23,17 @@
           programs.neovim.extraPackages = with pkgs; [
             nixd # Nix LSP
           ];
+
+          programs.vscode.profiles.default = {
+            extensions = with pkgs.vscode-extensions; [
+              jnoortheen.nix-ide # Nix language support, using nixd as the LSP
+            ];
+
+            userSettings = {
+              "nix.enableLanguageServer" = true;
+              "nix.serverPath" = "nixd";
+            };
+          };
         }
       ];
     };
