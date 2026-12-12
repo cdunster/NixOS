@@ -1,5 +1,5 @@
-{ pkgs, ... }: {
-  config = {
+{ pkgs, lib, config, ... }: {
+  config = lib.mkIf config.hostOptions.display.enabled {
     fonts = {
       packages = with pkgs; [
         nerd-fonts.caskaydia-cove
