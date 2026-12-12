@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions.devTools.web = with lib; {
     enable = mkEnableOption "Enable the tooling for web development (HTML, CSS, JSON, TypeScript, JavaScript, Svelte, Tailwind)";
   };

@@ -1,4 +1,4 @@
-{ lib, config, pkgs, inputs, ... }: {
+{ inputs, pkgs, lib, config, ... }: {
   options.hostOptions.devTools.cpp = with lib; {
     enable = mkEnableOption "Enable the tooling for C and C++ development";
   };

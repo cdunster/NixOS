@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions.devTools.dart = with lib; {
     enable = mkEnableOption "Enable the tooling for Dart and Flutter development";
   };

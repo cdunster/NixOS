@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions.devTools.go = with lib; {
     enable = mkEnableOption "Enable the tooling for Go development";
   };

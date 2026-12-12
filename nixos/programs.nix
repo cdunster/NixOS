@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions = with lib; {
     enableVirtualBox = mkEnableOption "Enable VirtualBox program with extension pack";
   };

@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions.devTools.python = with lib; {
     enable = mkEnableOption "Enable the tooling for Python development";
   };

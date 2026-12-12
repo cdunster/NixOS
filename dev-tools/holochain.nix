@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }: {
+{ pkgs, lib, config, ... }: {
   options.hostOptions.devTools.holochain = with lib; {
     enable = mkEnableOption "Enable the tooling and config required to develop for Holochain";
   };

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, config, ... }:
 {
   options.hostOptions.tailscale = with lib; {
     enable = mkEnableOption "Enable Tailscale and configure required network settings";
