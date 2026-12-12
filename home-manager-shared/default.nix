@@ -15,6 +15,7 @@
       isDconfEnabled = osConfig.programs.dconf.enable;
       isDockerEnabled = osConfig.virtualisation.docker.enable;
       isBootloaderLanzaboote = osConfig.boot.lanzaboote.enable;
+      isWslHost = osConfig.wsl.enable or false;
     in
     {
       # Let home-manager manage its own installation.
@@ -90,7 +91,6 @@
         slides # Slideshow in the terminal using Markdown
         glow # Render Markdown in the CLI
         xxd # Hex dumper
-        usbutils # lsusb and other utilities
         jq # Command-line JSON processor
         dua # Disk usage analyser CLI
         gh # GitHub CLI tool
@@ -122,6 +122,9 @@
       ]
       ++ lib.lists.optionals isBootloaderLanzaboote [
         sbctl # Secure Boot key manager
+      ]
+      ++ lib.lists.optionals (!isWslHost) [
+        usbutils # lsusb and other utilities
       ];
     };
 }
