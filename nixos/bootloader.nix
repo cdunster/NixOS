@@ -37,8 +37,5 @@
       # Enable Plymouth for GUI boot screen.
       boot.plymouth.enable = true;
       boot.kernelParams = [ "quiet" ];
-
-      # Allow emulating ARM (for building RPi images).
-      boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
     };
 }
