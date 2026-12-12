@@ -35,6 +35,7 @@ in
         "claudeCode.newLook" = true;
         "claudeCode.preferredLocation" = "sidebar";
         "claudeCode.openSessionsInActiveGroup" = true;
+        "claudeCode.attachOpenFile" = false;
 
         "git.autofetch" = true;
 
