@@ -37,7 +37,7 @@
         seahorse.enable = cfg.display.enabled;
 
         # Add support for running AppImages directly
-        appimage = {
+        appimage = lib.mkIf cfg.display.enabled {
           enable = true;
           binfmt = true;
         };
