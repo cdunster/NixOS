@@ -82,6 +82,7 @@ in
       "editor.codeLensFontFamily" = "'${fonts.monospace.name}', monospace";
       "editor.fontSize" = fonts.monospace.size;
       "terminal.integrated.fontFamily" = "'${fonts.monospace.name}'";
+      "terminal.integrated.fontLigatures.enabled" = true;
     };
   };
 
