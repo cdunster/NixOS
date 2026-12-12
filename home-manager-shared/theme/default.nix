@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, config, ... }:
+{ inputs, pkgs, lib, osConfig, config, ... }:
 let
   marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
   kittyThemeFile = name: "${pkgs.kitty-themes}/share/kitty-themes/themes/${name}.conf";
@@ -10,7 +10,7 @@ in
 {
   # Dux Shell writes the freedesktop color-scheme when it switches between
   # light/dark mode, the following apps automatically detect that change
-  xdg.configFile = {
+  xdg.configFile = lib.mkIf osConfig.hostOptions.display.enabled {
     # Dux reads registry themes from this folder
     "dms/themes/catppuccin/theme.json".source =
       "${inputs.dux-plugin-registry}/themes/catppuccin/theme.json";
@@ -84,7 +84,7 @@ in
   };
 
   home.pointerCursor = {
-    enable = true;
+    enable = osConfig.hostOptions.display.enabled;
     package = pkgs.rose-pine-cursor;
     name = "BreezeX-RosePineDawn-Linux";
     size = 24;
