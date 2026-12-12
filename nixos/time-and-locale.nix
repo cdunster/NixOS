@@ -4,7 +4,7 @@
     time.timeZone = lib.mkDefault "Europe/Amsterdam";
 
     # Allow the timezone to be set automatically
-    services.automatic-timezoned.enable = true;
+    services.automatic-timezoned.enable = lib.mkDefault true;
 
     # Select internationalisation properties.
     i18n = {
