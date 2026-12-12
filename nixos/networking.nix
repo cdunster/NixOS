@@ -1,8 +1,8 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   config = {
     # Manage networks with networkmanager.
     networking.networkmanager = {
-      enable = true;
+      enable = lib.mkDefault true;
 
       # Enable OpenVPN support.
       plugins = with pkgs; [
