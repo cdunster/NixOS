@@ -1,4 +1,11 @@
-{ inputs, pkgs, lib, config, ... }: {
+{
+  inputs,
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options.hostOptions.devTools.cpp = with lib; {
     enable = mkEnableOption "Enable the tooling for C and C++ development";
   };
@@ -6,7 +13,8 @@
   config =
     let
       cfg = config.hostOptions.devTools.cpp;
-      marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
+      marketplace =
+        inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
     in
     lib.mkIf cfg.enable {
       home-manager.sharedModules = [

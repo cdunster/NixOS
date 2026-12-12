@@ -39,12 +39,14 @@ in
           body = "hx .";
         };
       };
-      shellInit = lib.optionalString isNeovimEnabled ''
-        bind \cf _fzf_open_file_nvim
-        bind \cn _open_neovim
-      '' + lib.optionalString isHelixEnabled ''
-        bind \ch _open_helix
-      '';
+      shellInit =
+        lib.optionalString isNeovimEnabled ''
+          bind \cf _fzf_open_file_nvim
+          bind \cn _open_neovim
+        ''
+        + lib.optionalString isHelixEnabled ''
+          bind \ch _open_helix
+        '';
     };
   };
 }

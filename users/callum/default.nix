@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   config =
     let
       user = "callum";
@@ -12,11 +18,12 @@
       users.users.${user} = {
         isNormalUser = true;
         description = fullName;
-        extraGroups = [ "wheel" ]
-          ++ lib.lists.optional isNetworkManagerEnabled "networkmanager"
-          ++ lib.lists.optional isVirtualBoxEnabled "vboxusers"
-          ++ lib.lists.optional isDockerEnabled "docker"
-        ;
+        extraGroups = [
+          "wheel"
+        ]
+        ++ lib.lists.optional isNetworkManagerEnabled "networkmanager"
+        ++ lib.lists.optional isVirtualBoxEnabled "vboxusers"
+        ++ lib.lists.optional isDockerEnabled "docker";
         shell = pkgs.fish;
       };
 

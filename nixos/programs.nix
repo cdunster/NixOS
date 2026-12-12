@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options.hostOptions = with lib; {
     enableVirtualBox = mkEnableOption "Enable VirtualBox program with extension pack";
   };
@@ -12,9 +18,11 @@
       environment.defaultPackages = [ ];
 
       # System packages, installed for all users and can have root privileges
-      environment.systemPackages = with pkgs; lib.lists.optionals cfg.display.enabled [
-        gparted # Disk partition management GUI
-      ];
+      environment.systemPackages =
+        with pkgs;
+        lib.lists.optionals cfg.display.enabled [
+          gparted # Disk partition management GUI
+        ];
 
       programs = {
         # Enable the fish shell system-wide

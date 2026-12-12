@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   config = {
     programs.fish = {
       plugins = [
@@ -61,12 +67,14 @@
       };
       interactiveShellInit = lib.mkMerge [
         # Start Zellij when fish opens in kitty or a Windows Terminal (WSL)
-        (lib.mkIf config.programs.zellij.enable (lib.mkBefore ''
-          if not set -q ZELLIJ; and not set -q SSH_TTY
-              and begin; test "$TERM" = xterm-kitty; or set -q WT_SESSION; end
-              exec zellij -l welcome
-          end
-        ''))
+        (lib.mkIf config.programs.zellij.enable (
+          lib.mkBefore ''
+            if not set -q ZELLIJ; and not set -q SSH_TTY
+                and begin; test "$TERM" = xterm-kitty; or set -q WT_SESSION; end
+                exec zellij -l welcome
+            end
+          ''
+        ))
         ''
           # Let terminal-based pinentry (e.g. on WSL) prompt for the GPG passphrase
           set -gx GPG_TTY (tty)

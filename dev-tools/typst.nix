@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options.hostOptions.devTools.typst = with lib; {
     enable = mkEnableOption "Enable the tooling for Typst development";
   };

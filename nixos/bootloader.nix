@@ -1,12 +1,26 @@
-{ inputs, lib, config, ... }: {
+{
+  inputs,
+  lib,
+  config,
+  ...
+}:
+{
   imports = [
     inputs.lanzaboote.nixosModules.lanzaboote
   ];
 
-  options.hostOptions.bootloader = with lib; mkOption {
-    type = types.nullOr (types.enum [ "grub" "systemd-boot" "lanzaboote" ]);
-    description = "The type of bootloader to use, if null then it can be managed elsewhere";
-  };
+  options.hostOptions.bootloader =
+    with lib;
+    mkOption {
+      type = types.nullOr (
+        types.enum [
+          "grub"
+          "systemd-boot"
+          "lanzaboote"
+        ]
+      );
+      description = "The type of bootloader to use, if null then it can be managed elsewhere";
+    };
 
   config =
     let

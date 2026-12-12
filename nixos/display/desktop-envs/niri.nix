@@ -1,4 +1,10 @@
-{ inputs, lib, config, ... }: {
+{
+  inputs,
+  lib,
+  config,
+  ...
+}:
+{
   imports = [ inputs.dux-plugin-registry.nixosModules.default ];
 
   options.hostOptions.display.desktopEnvs.niri = with lib; {

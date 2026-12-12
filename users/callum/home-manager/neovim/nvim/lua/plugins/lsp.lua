@@ -135,7 +135,7 @@ M.config = function()
                     expr = 'import <nixpkgs> { }',
                 },
                 formatting = {
-                    command = { 'nixpkgs-fmt' },
+                    command = { 'nixfmt' },
                 },
                 options = {
                     nixos = {

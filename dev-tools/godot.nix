@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options.hostOptions.devTools.godot = with lib; {
     enable = mkEnableOption "Enable the tooling for Godot game development";
   };

@@ -13,7 +13,10 @@
         };
         spinnerVerbs = {
           mode = "replace";
-          verbs = [ "Calculating" "Computing" ];
+          verbs = [
+            "Calculating"
+            "Computing"
+          ];
         };
         permissions = {
           allow = [

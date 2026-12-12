@@ -6,7 +6,14 @@
 # ```
 # sudo nix run .#nixosConfigurations.your-hostname.config.system.build.tarballBuilder
 # ```
-{ inputs, pkgs, lib, config, ... }: {
+{
+  inputs,
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   imports = [
     # include NixOS-WSL modules
     inputs.nixos-wsl.nixosModules.default

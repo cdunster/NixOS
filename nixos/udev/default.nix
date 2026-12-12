@@ -4,7 +4,8 @@
     enable = lib.mkDefault true;
     packages =
       let
-        createRule = file:
+        createRule =
+          file:
           pkgs.writeTextFile {
             name = baseNameOf file;
             text = builtins.readFile file;

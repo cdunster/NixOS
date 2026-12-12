@@ -23,8 +23,16 @@ with lib.hm.gvariant;
     };
 
     "org/gtk/settings/color-chooser" = {
-      custom-colors = [ (mkTuple [ 1.0 1.0 ]) ];
-      selected-color = mkTuple [ true 0.960784 ];
+      custom-colors = [
+        (mkTuple [
+          1.0
+          1.0
+        ])
+      ];
+      selected-color = mkTuple [
+        true
+        0.960784
+      ];
     };
 
   };

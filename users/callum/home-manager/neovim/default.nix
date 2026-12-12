@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   programs.neovim = {
     enable = lib.mkDefault true;
     defaultEditor = lib.mkDefault config.programs.neovim.enable;
@@ -8,132 +14,131 @@
       require('config.custom_bindings')
       require('config.settings')
     '';
-    plugins =
-      with pkgs.vimPlugins; [
+    plugins = with pkgs.vimPlugins; [
 
-        # Automatic session management.
-        vim-obsession
+      # Automatic session management.
+      vim-obsession
 
-        # Telescope
-        {
-          plugin = telescope-nvim;
-          type = "lua";
-          config = "require('plugins.telescope').config()";
-        }
-        plenary-nvim
-        telescope-ui-select-nvim
+      # Telescope
+      {
+        plugin = telescope-nvim;
+        type = "lua";
+        config = "require('plugins.telescope').config()";
+      }
+      plenary-nvim
+      telescope-ui-select-nvim
 
-        # Git
-        {
-          plugin = vim-fugitive;
-          type = "lua";
-          config = "require('plugins.fugitive').config()";
-        }
-        {
-          plugin = gitsigns-nvim;
-          type = "lua";
-          config = "require('plugins.gitsigns').config()";
-        }
+      # Git
+      {
+        plugin = vim-fugitive;
+        type = "lua";
+        config = "require('plugins.fugitive').config()";
+      }
+      {
+        plugin = gitsigns-nvim;
+        type = "lua";
+        config = "require('plugins.gitsigns').config()";
+      }
 
-        # WhichKey
-        {
-          plugin = which-key-nvim;
-          type = "lua";
-          config = ''
-            require('which-key').setup {
-                plugins = { spelling = true },
-                layout = { spacing = 5 },
-            }'';
-        }
+      # WhichKey
+      {
+        plugin = which-key-nvim;
+        type = "lua";
+        config = ''
+          require('which-key').setup {
+              plugins = { spelling = true },
+              layout = { spacing = 5 },
+          }'';
+      }
 
-        # Treesitter
-        {
-          plugin = nvim-treesitter.withAllGrammars;
-          type = "lua";
-          config = "require('plugins.treesitter').config()";
-        }
-        nvim-treesitter-textobjects
+      # Treesitter
+      {
+        plugin = nvim-treesitter.withAllGrammars;
+        type = "lua";
+        config = "require('plugins.treesitter').config()";
+      }
+      nvim-treesitter-textobjects
 
-        # LSP
-        {
-          plugin = nvim-lspconfig;
-          type = "lua";
-          config = "require('plugins.lsp').config()";
-        }
+      # LSP
+      {
+        plugin = nvim-lspconfig;
+        type = "lua";
+        config = "require('plugins.lsp').config()";
+      }
 
-        # Display LSP progress in bottom right.
-        {
-          plugin = fidget-nvim;
-          type = "lua";
-          config = "require('fidget').setup()";
-        }
+      # Display LSP progress in bottom right.
+      {
+        plugin = fidget-nvim;
+        type = "lua";
+        config = "require('fidget').setup()";
+      }
 
-        # Debug applications via the Debug Adaptor Protocol.
-        {
-          plugin = nvim-dap;
-          type = "lua";
-          config = "require('plugins.dap').config()";
-        }
-        nvim-nio
-        nvim-dap-ui
+      # Debug applications via the Debug Adaptor Protocol.
+      {
+        plugin = nvim-dap;
+        type = "lua";
+        config = "require('plugins.dap').config()";
+      }
+      nvim-nio
+      nvim-dap-ui
 
-        # Autocomplete and Snippets
-        cmp-nvim-lsp
-        cmp-buffer
-        cmp-path
-        cmp-cmdline
-        cmp-vsnip
-        vim-vsnip
-        {
-          plugin = nvim-cmp;
-          type = "lua";
-          config = "require('plugins.cmp').config()";
-        }
+      # Autocomplete and Snippets
+      cmp-nvim-lsp
+      cmp-buffer
+      cmp-path
+      cmp-cmdline
+      cmp-vsnip
+      vim-vsnip
+      {
+        plugin = nvim-cmp;
+        type = "lua";
+        config = "require('plugins.cmp').config()";
+      }
 
-        # Comment-out lines
-        vim-commentary
+      # Comment-out lines
+      vim-commentary
 
-        # Better motions for words i.e. camelCase, snake_case, etc.
-        vim-wordmotion
+      # Better motions for words i.e. camelCase, snake_case, etc.
+      vim-wordmotion
 
-        # Better UI hooks for user input/output in nvim
-        dressing-nvim
+      # Better UI hooks for user input/output in nvim
+      dressing-nvim
 
-        # Better nvim notifications with a slick UI
-        {
-          plugin = nvim-notify;
-          type = "lua";
-          config = "require('plugins.notify').config()";
-        }
+      # Better nvim notifications with a slick UI
+      {
+        plugin = nvim-notify;
+        type = "lua";
+        config = "require('plugins.notify').config()";
+      }
 
-        # Better statusline. Requires devicons.
-        {
-          plugin = lualine-nvim;
-          type = "lua";
-          config = "require('plugins.lualine').config()";
-        }
+      # Better statusline. Requires devicons.
+      {
+        plugin = lualine-nvim;
+        type = "lua";
+        config = "require('plugins.lualine').config()";
+      }
 
-        # Font icons in Neovim.
-        {
-          plugin = nvim-web-devicons;
-          type = "lua";
-          config = "require('nvim-web-devicons').setup()";
-        }
+      # Font icons in Neovim.
+      {
+        plugin = nvim-web-devicons;
+        type = "lua";
+        config = "require('nvim-web-devicons').setup()";
+      }
 
-        # Edit filesystem in a buffer.
-        {
-          plugin = oil-nvim;
-          type = "lua";
-          config = "require('oil').setup()";
-        }
+      # Edit filesystem in a buffer.
+      {
+        plugin = oil-nvim;
+        type = "lua";
+        config = "require('oil').setup()";
+      }
 
-        # Task runner and job manager.
-        {
-          plugin = overseer-nvim;
-          type = "lua";
-          config = "require('plugins.overseer').config()";
-        }
-      ];
+      # Task runner and job manager.
+      {
+        plugin = overseer-nvim;
+        type = "lua";
+        config = "require('plugins.overseer').config()";
+      }
+    ];
   };
 
   xdg.configFile = lib.mkIf config.programs.neovim.enable {
@@ -143,6 +148,7 @@
     "nvim/ftplugin".source = ./nvim/ftplugin;
 
     # This is a bit meta and very hacky but I want the spell file to be writeable.
-    "nvim/spell/en.utf-8.add".source = config.lib.file.mkOutOfStoreSymlink "/etc/nixos/users/callum/home-manager/neovim/nvim/spell/en.utf-8.add";
+    "nvim/spell/en.utf-8.add".source =
+      config.lib.file.mkOutOfStoreSymlink "/etc/nixos/users/callum/home-manager/neovim/nvim/spell/en.utf-8.add";
   };
 }

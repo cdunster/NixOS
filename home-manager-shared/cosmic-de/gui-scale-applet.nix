@@ -1,4 +1,10 @@
-{ pkgs, lib, osConfig, ... }: {
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
+{
   config =
     let
       cosmicEnabled = osConfig.services.desktopManager.cosmic.enable;

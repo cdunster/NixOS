@@ -7,8 +7,11 @@
         layout._children = [
           {
             pane = {
-              _props = { size = 1; borderless = true; };
-              _children = [{ plugin._props.location = "zellij:tab-bar"; }];
+              _props = {
+                size = 1;
+                borderless = true;
+              };
+              _children = [ { plugin._props.location = "zellij:tab-bar"; } ];
             };
           }
           {
@@ -54,13 +57,19 @@
               }
               {
                 bind = {
-                  _args = [ "j" "Down" ];
+                  _args = [
+                    "j"
+                    "Down"
+                  ];
                   ScrollDown = { };
                 };
               }
               {
                 bind = {
-                  _args = [ "k" "Up" ];
+                  _args = [
+                    "k"
+                    "Up"
+                  ];
                   ScrollUp = { };
                 };
               }
@@ -108,7 +117,10 @@
               }
               {
                 bind = {
-                  _args = [ "q" "Ctrl End" ];
+                  _args = [
+                    "q"
+                    "Ctrl End"
+                  ];
                   ScrollToBottom = { };
                 };
               }
@@ -138,56 +150,83 @@
                 }
                 {
                   bind = {
-                    _args = [ "Alt h" "Alt Left" ];
+                    _args = [
+                      "Alt h"
+                      "Alt Left"
+                    ];
                     MoveFocus = "Left";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt j" "Alt Down" ];
+                    _args = [
+                      "Alt j"
+                      "Alt Down"
+                    ];
                     MoveFocus = "Down";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt k" "Alt Up" ];
+                    _args = [
+                      "Alt k"
+                      "Alt Up"
+                    ];
                     MoveFocus = "Up";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt l" "Alt Right" ];
+                    _args = [
+                      "Alt l"
+                      "Alt Right"
+                    ];
                     MoveFocus = "Right";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt Shift h" "Alt Shift Left" ];
+                    _args = [
+                      "Alt Shift h"
+                      "Alt Shift Left"
+                    ];
                     Resize = "Increase Left";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt Shift j" "Alt Shift Down" ];
+                    _args = [
+                      "Alt Shift j"
+                      "Alt Shift Down"
+                    ];
                     Resize = "Increase Down";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt Shift k" "Alt Shift Up" ];
+                    _args = [
+                      "Alt Shift k"
+                      "Alt Shift Up"
+                    ];
                     Resize = "Increase Up";
                   };
                 }
                 {
                   bind = {
-                    _args = [ "Alt Shift l" "Alt Shift Right" ];
+                    _args = [
+                      "Alt Shift l"
+                      "Alt Shift Right"
+                    ];
                     Resize = "Increase Right";
                   };
                 }
                 {
                   bind = {
                     _args = [ "Alt g" ];
-                    NewTab = { name = "Lazygit"; layout = "lazygit"; };
+                    NewTab = {
+                      name = "Lazygit";
+                      layout = "lazygit";
+                    };
                   };
                 }
                 {

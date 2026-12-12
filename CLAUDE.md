@@ -43,11 +43,14 @@ nix flake check
 
 ### Formatting
 
-`nixpkgs-fmt` and `nixfmt` are installed by the `hostOptions.devTools.nix` module.
+`nix fmt` formats the whole repo with `nixfmt-tree`, set as the flake `formatter`. The `hostOptions.devTools.nix` module installs `nixfmt` for editors, which call it directly.
 
 ```bash
+# Format the whole repo
+nix fmt
+
 # Format a specific file
-nixpkgs-fmt path/to/file.nix
+nixfmt path/to/file.nix
 ```
 
 ## Architecture

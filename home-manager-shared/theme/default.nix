@@ -1,6 +1,14 @@
-{ inputs, pkgs, lib, osConfig, config, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  osConfig,
+  config,
+  ...
+}:
 let
-  marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
+  marketplace =
+    inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
   kittyThemeFile = name: "${pkgs.kitty-themes}/share/kitty-themes/themes/${name}.conf";
   fonts.monospace = {
     name = "CaskaydiaCove Nerd Font Mono";

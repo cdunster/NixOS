@@ -45,7 +45,13 @@
 
           "Mod+r" = {
             _props.hotkey-overlay-title = "Open the App Launcher";
-            spawn = [ "dms" "ipc" "call" "spotlight" "toggle" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "spotlight"
+              "toggle"
+            ];
           };
 
           "Mod+t" = {
@@ -55,7 +61,10 @@
 
           "Mod+b" = {
             _props.hotkey-overlay-title = "Open the default Browser";
-            spawn = [ "xdg-open" "http://" ];
+            spawn = [
+              "xdg-open"
+              "http://"
+            ];
           };
 
           "Mod+p" = {
@@ -69,17 +78,37 @@
 
           "Mod+s" = {
             _props.hotkey-overlay-title = "Open the Dux Shell Overview";
-            spawn = [ "dms" "ipc" "call" "dash" "toggle" "overview" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "dash"
+              "toggle"
+              "overview"
+            ];
           };
 
           "Mod+n" = {
             _props.hotkey-overlay-title = "Open Notifications";
-            spawn = [ "dms" "ipc" "call" "widget" "toggle" "notificationButton" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "widget"
+              "toggle"
+              "notificationButton"
+            ];
           };
 
           "Mod+v" = {
             _props.hotkey-overlay-title = "Open Clipboard";
-            spawn = [ "dms" "ipc" "call" "clipboard" "toggle" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "clipboard"
+              "toggle"
+            ];
           };
 
           "Mod+m".maximize-window-to-edges = { };
@@ -151,58 +180,140 @@
           "Mod+Ctrl+8".move-column-to-workspace = 8;
           "Mod+Ctrl+9".move-column-to-workspace = 9;
 
-          "Print".screenshot = { _props.show-pointer = false; };
-          "Shift+Print".screenshot-window = { _props.show-pointer = false; };
+          "Print".screenshot = {
+            _props.show-pointer = false;
+          };
+          "Shift+Print".screenshot-window = {
+            _props.show-pointer = false;
+          };
 
           "Mod+Escape" = {
             _props.hotkey-overlay-title = "Lock the Screen";
-            spawn = [ "dms" "ipc" "call" "lock" "lock" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "lock"
+              "lock"
+            ];
           };
 
           "Mod+x" = {
             _props.hotkey-overlay-title = "Open the Power Menu";
-            spawn = [ "dms" "ipc" "call" "powermenu" "toggle" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "powermenu"
+              "toggle"
+            ];
           };
 
           "XF86AudioRaiseVolume" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "audio" "increment" "5" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "audio"
+              "increment"
+              "5"
+            ];
           };
           "XF86AudioLowerVolume" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "audio" "decrement" "5" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "audio"
+              "decrement"
+              "5"
+            ];
           };
           "XF86AudioMute" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "audio" "mute" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "audio"
+              "mute"
+            ];
           };
           "XF86AudioMicMute" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "mic" "mute" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "mic"
+              "mute"
+            ];
           };
           "XF86MonBrightnessUp" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "brightness" "increment" "5" "backlight:amdgpu_bl1" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "brightness"
+              "increment"
+              "5"
+              "backlight:amdgpu_bl1"
+            ];
           };
           "XF86MonBrightnessDown" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "brightness" "decrement" "5" "backlight:amdgpu_bl1" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "brightness"
+              "decrement"
+              "5"
+              "backlight:amdgpu_bl1"
+            ];
           };
           "XF86AudioPlay" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "mpris" "playPause" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "mpris"
+              "playPause"
+            ];
           };
           "XF86AudioNext" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "mpris" "next" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "mpris"
+              "next"
+            ];
           };
           "XF86AudioPrev" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "mpris" "previous" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "mpris"
+              "previous"
+            ];
           };
           "XF86AudioStop" = {
             _props.allow-when-locked = true;
-            spawn = [ "dms" "ipc" "call" "mpris" "stop" ];
+            spawn = [
+              "dms"
+              "ipc"
+              "call"
+              "mpris"
+              "stop"
+            ];
           };
         };
       };

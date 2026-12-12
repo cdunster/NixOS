@@ -1,4 +1,10 @@
-{ pkgs, lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options.hostOptions.devTools.nix = with lib; {
     enable = mkEnableOption "Enable the tooling for Nix development";
   };
@@ -11,7 +17,6 @@
       home-manager.sharedModules = [
         {
           home.packages = with pkgs; [
-            nixpkgs-fmt # Format Nix files the nixpkgs way
             nixfmt # The official new Nix formatter
             nixd # Nix LSP on the PATH, for editors that don't take their own packages
           ];

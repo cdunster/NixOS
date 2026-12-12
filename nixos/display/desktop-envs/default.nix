@@ -8,16 +8,20 @@ in
     ./niri.nix # The Niri compositor with the Dux desktop shell enabled
   ];
 
-  options.hostOptions.display.defaultDesktopEnv = with lib; mkOption {
-    type = types.nullOr (types.enum [ "niri" ]);
-    description = "The Desktop Environment to use by default";
-    default = if displayCfg.desktopEnvs.niri.enable then "niri" else null;
-  };
+  options.hostOptions.display.defaultDesktopEnv =
+    with lib;
+    mkOption {
+      type = types.nullOr (types.enum [ "niri" ]);
+      description = "The Desktop Environment to use by default";
+      default = if displayCfg.desktopEnvs.niri.enable then "niri" else null;
+    };
 
   config = {
     assertions = [
       {
-        assertion = displayCfg.defaultDesktopEnv != null -> displayCfg.desktopEnvs.${displayCfg.defaultDesktopEnv}.enable;
+        assertion =
+          displayCfg.defaultDesktopEnv != null
+          -> displayCfg.desktopEnvs.${displayCfg.defaultDesktopEnv}.enable;
         message = "hostOptions.display.defaultDesktopEnv names a desktop environment that is not enabled";
       }
     ];

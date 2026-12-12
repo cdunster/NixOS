@@ -1,4 +1,10 @@
-{ pkgs, lib, osConfig, ... }: {
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
+{
   imports = [
     ./cosmic-de
     ./git.nix
@@ -78,53 +84,55 @@
       programs.gpg.enable = true;
 
       # Extra packages, not handled by home-manager
-      home.packages = with pkgs; [
-        # Utilities
-        fd # Find files and directories
-        ripgrep # Search content of files
-        # Explore directories and files in the terminal, image previews only with a display
-        (ranger.override {
-          imagePreviewSupport = isGuiEnabled;
-          sixelPreviewSupport = isGuiEnabled;
-        })
-        grex # Get regex from results
-        slides # Slideshow in the terminal using Markdown
-        glow # Render Markdown in the CLI
-        xxd # Hex dumper
-        jq # Command-line JSON processor
-        dua # Disk usage analyser CLI
-        gh # GitHub CLI tool
-      ]
-      ++ lib.lists.optionals isGuiEnabled [
-        # Desktop utilities
-        wl-clipboard # CLI clipboard manager for Wayland
-        xdg-utils # Commands for launching user default programs
-        evince # PDF viewer part of the GNOME project
-        gcr_4 # Provides a prompter for GNOME keyrings
+      home.packages =
+        with pkgs;
+        [
+          # Utilities
+          fd # Find files and directories
+          ripgrep # Search content of files
+          # Explore directories and files in the terminal, image previews only with a display
+          (ranger.override {
+            imagePreviewSupport = isGuiEnabled;
+            sixelPreviewSupport = isGuiEnabled;
+          })
+          grex # Get regex from results
+          slides # Slideshow in the terminal using Markdown
+          glow # Render Markdown in the CLI
+          xxd # Hex dumper
+          jq # Command-line JSON processor
+          dua # Disk usage analyser CLI
+          gh # GitHub CLI tool
+        ]
+        ++ lib.lists.optionals isGuiEnabled [
+          # Desktop utilities
+          wl-clipboard # CLI clipboard manager for Wayland
+          xdg-utils # Commands for launching user default programs
+          evince # PDF viewer part of the GNOME project
+          gcr_4 # Provides a prompter for GNOME keyrings
 
-        # Applications
-        vlc # VLC media player
-        spotify # Proprietary music streaming
-        gimp # Edit photos for freeeeeee
-        anki-bin # Free spaced repetition learning tool
-        obs-studio # Video/Screen recording and streaming app
-        ledger-live-desktop # Desktop app to control and update Ledger Nano X HW wallet
-        inkscape # Vector graphics for freeeeeee
-        mpv # Media player
-        mission-center # A Windows-themed process monitoring GUI
-        aseprite # Pixel art drawing software
-        loupe # GNOME image viewer
-        realvnc-vnc-viewer # VNC remote desktop client by RealVNC
-      ]
-      ++ lib.lists.optionals isDconfEnabled [
-        dconf-editor # GUI for editing dconf entries
-        dconf2nix # Convert dconf files to Nix files
-      ]
-      ++ lib.lists.optionals isBootloaderLanzaboote [
-        sbctl # Secure Boot key manager
-      ]
-      ++ lib.lists.optionals (!isWslHost) [
-        usbutils # lsusb and other utilities
-      ];
+          # Applications
+          vlc # VLC media player
+          spotify # Proprietary music streaming
+          gimp # Edit photos for freeeeeee
+          anki-bin # Free spaced repetition learning tool
+          obs-studio # Video/Screen recording and streaming app
+          ledger-live-desktop # Desktop app to control and update Ledger Nano X HW wallet
+          inkscape # Vector graphics for freeeeeee
+          mpv # Media player
+          mission-center # A Windows-themed process monitoring GUI
+          aseprite # Pixel art drawing software
+          loupe # GNOME image viewer
+          realvnc-vnc-viewer # VNC remote desktop client by RealVNC
+        ]
+        ++ lib.lists.optionals isDconfEnabled [
+          dconf-editor # GUI for editing dconf entries
+          dconf2nix # Convert dconf files to Nix files
+        ]
+        ++ lib.lists.optionals isBootloaderLanzaboote [
+          sbctl # Secure Boot key manager
+        ]
+        ++ lib.lists.optionals (!isWslHost) [
+          usbutils # lsusb and other utilities
+        ];
     };
 }
