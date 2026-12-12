@@ -25,6 +25,7 @@
     bootloader = "lanzaboote";
     display.desktopEnvs.niri.enable = true;
     docker.enable = true;
+    tailscale.enable = true;
     devTools = {
       cpp.enable = true;
       dart.enable = true;
