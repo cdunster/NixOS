@@ -6,7 +6,7 @@
 # ```
 # sudo nix run .#nixosConfigurations.your-hostname.config.system.build.tarballBuilder
 # ```
-{ inputs, lib, config, ... }: {
+{ inputs, pkgs, lib, config, ... }: {
   imports = [
     # include NixOS-WSL modules
     inputs.nixos-wsl.nixosModules.default
@@ -28,7 +28,12 @@
 
   # Edit files in the Windows VSCode, via its WSL integration
   environment.variables.EDITOR = "code --wait";
-  programs.neovim.defaultEditor = false;
+
+  # The wrapped Neovim adds Wayland clipboard tools, which WSL does not use
+  programs.neovim.enable = false;
+
+  # Add Neovim as a system package so we have a backup editor in WSL
+  environment.systemPackages = [ pkgs.neovim-unwrapped ];
 
   # WSL doesn't support udev rules
   services.udev.enable = false;

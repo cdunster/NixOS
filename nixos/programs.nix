@@ -26,7 +26,7 @@
 
         # Enable neovim and set as the system's default editor
         neovim = {
-          enable = true;
+          enable = lib.mkDefault true;
           defaultEditor = lib.mkDefault true;
         };
 
